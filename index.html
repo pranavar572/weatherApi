@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Finder</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="bg-info-subtle min-vh-100">
+
+    <nav class="navbar navbar-dark bg-primary shadow">
+        <div class="container justify-content-center">
+            <span class="navbar-brand fw-bold fs-4">
+                <i class="fa-solid fa-cloud-sun me-2"></i>
+                Weather Finder
+            </span>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <div class="card border-0 shadow-lg rounded-4">
+                    <div class="card-body p-4 p-md-5 text-center">
+
+                        <h2 class="fw-bold text-primary mb-2">
+                            Check Your Weather
+                        </h2>
+
+                        <p class="text-secondary mb-4">
+                            Enter a city to see its current weather
+                        </p>
+
+                        <form id="weatherForm">
+                            <div class="input-group mb-3">
+                                <input
+                                    type="text"
+                                    id="city"
+                                    class="form-control"
+                                    placeholder="Enter city name"
+                                    aria-label="City name"
+                                    required
+                                >
+
+                                <button
+                                    class="btn btn-primary px-3"
+                                    type="submit"
+                                    id="searchBtn"
+                                >
+                                    <i class="fa-solid fa-magnifying-glass me-1"></i>
+                                    Search
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="message" class="small mb-3"
+                             role="status" aria-live="polite"></div>
+
+                        <div id="weatherCard" class="card bg-light border-0 rounded-4" hidden>
+                            <div class="card-body p-4">
+
+                                <h3 id="cityName" class="fw-bold text-dark"></h3>
+
+                                <div id="weatherIcon"
+                                     class="display-1 text-primary my-3">
+                                    <i class="fa-solid fa-cloud-sun"></i>
+                                </div>
+
+                                <h2 id="temperature"
+                                    class="display-4 fw-bold text-primary"></h2>
+
+                                <p id="condition"
+                                   class="text-secondary text-capitalize mb-4"></p>
+
+                                <div class="row g-3">
+
+                                    <div class="col-6">
+                                        <div class="bg-white rounded-3 p-3 h-100 shadow-sm">
+                                            <i class="fa-solid fa-droplet fs-3 text-primary"></i>
+                                            <p class="text-secondary small mt-2 mb-1">
+                                                Humidity
+                                            </p>
+                                            <h5 id="humidity" class="fw-bold mb-0"></h5>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-6">
+                                        <div class="bg-white rounded-3 p-3 h-100 shadow-sm">
+                                            <i class="fa-solid fa-wind fs-3 text-primary"></i>
+                                            <p class="text-secondary small mt-2 mb-1">
+                                                Wind Speed
+                                            </p>
+                                            <h5 id="wind" class="fw-bold mb-0"></h5>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary small mt-4 mb-0">
+                            <i class="fa-solid fa-cloud me-1"></i>
+                            Weather data powered by OpenWeatherMap
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
