@@ -1,127 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Weather Finder</title>
+    <title>SkyPulse - Weather Updates</title>
 
     <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
-<body class="bg-info-subtle min-vh-100">
+<body>
 
-    <nav class="navbar navbar-dark bg-primary shadow">
-        <div class="container justify-content-center">
-            <span class="navbar-brand fw-bold fs-4">
-                <i class="fa-solid fa-cloud-sun me-2"></i>
-                Weather Finder
-            </span>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="fa-solid fa-cloud-sun text-warning me-2"></i>
+                Sky<span class="brand-blue">Pulse</span>
+            </a>
+            <div class="theme-icon">
+                <i class="fa-solid fa-moon"></i>
+            </div>
         </div>
     </nav>
 
-    <main class="container py-5">
+    <!-- Main Section -->
+    <main class="container main-section">
+
         <div class="row justify-content-center">
-            <div class="col-12 col-md-8 col-lg-6">
+            <div class="col-12 col-lg-10">
 
-                <div class="card border-0 shadow-lg rounded-4">
-                    <div class="card-body p-4 p-md-5 text-center">
+                <!-- Heading -->
+                <div class="text-center heading-section">
+                    <p class="top-heading">
+                        REAL-TIME WEATHER UPDATES
+                    </p>
+                    <h1 class="main-heading">
+                        Sky<span>Pulse</span>
+                    </h1>
+                    <p class="subtitle">
+                        Discover the weather, anywhere in the world 🌍
+                    </p>
+                </div>
 
-                        <h2 class="fw-bold text-primary mb-2">
-                            Check Your Weather
-                        </h2>
 
-                        <p class="text-secondary mb-4">
-                            Enter a city to see its current weather
-                        </p>
+                <!-- Search Section -->
+                <div class="search-section">
+                    <form id="weatherForm">
+                        <div class="input-group search-box">
+                            <span class="input-group-text">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="city" class="form-control" placeholder="Enter city name..."
+                                aria-label="City name" required>
+                            <button class="btn search-btn" type="submit" id="searchBtn">
+                                Search
+                            </button>
+                        </div>
+                    </form>
 
-                        <form id="weatherForm">
-                            <div class="input-group mb-3">
-                                <input
-                                    type="text"
-                                    id="city"
-                                    class="form-control"
-                                    placeholder="Enter city name"
-                                    aria-label="City name"
-                                    required
-                                >
+                    <!-- Messages -->
+                    <div id="message" class="message text-center mt-3" role="status" aria-live="polite">
+                    </div>
+                </div>
 
-                                <button
-                                    class="btn btn-primary px-3"
-                                    type="submit"
-                                    id="searchBtn"
-                                >
-                                    <i class="fa-solid fa-magnifying-glass me-1"></i>
-                                    Search
-                                </button>
-                            </div>
-                        </form>
 
-                        <div id="message" class="small mb-3"
-                             role="status" aria-live="polite"></div>
+                <!-- Weather Result Card -->
+                <div id="weatherCard" class="weather-card" hidden>
+                    <div class="row align-items-center">
 
-                        <div id="weatherCard" class="card bg-light border-0 rounded-4" hidden>
-                            <div class="card-body p-4">
-
-                                <h3 id="cityName" class="fw-bold text-dark"></h3>
-
-                                <div id="weatherIcon"
-                                     class="display-1 text-primary my-3">
+                        <!-- Main Weather Details -->
+                        <div class="col-md-7">
+                            <div class="weather-main">
+                                <div id="weatherIcon" class="weather-icon">
                                     <i class="fa-solid fa-cloud-sun"></i>
                                 </div>
-
-                                <h2 id="temperature"
-                                    class="display-4 fw-bold text-primary"></h2>
-
-                                <p id="condition"
-                                   class="text-secondary text-capitalize mb-4"></p>
-
-                                <div class="row g-3">
-
-                                    <div class="col-6">
-                                        <div class="bg-white rounded-3 p-3 h-100 shadow-sm">
-                                            <i class="fa-solid fa-droplet fs-3 text-primary"></i>
-                                            <p class="text-secondary small mt-2 mb-1">
-                                                Humidity
-                                            </p>
-                                            <h5 id="humidity" class="fw-bold mb-0"></h5>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-6">
-                                        <div class="bg-white rounded-3 p-3 h-100 shadow-sm">
-                                            <i class="fa-solid fa-wind fs-3 text-primary"></i>
-                                            <p class="text-secondary small mt-2 mb-1">
-                                                Wind Speed
-                                            </p>
-                                            <h5 id="wind" class="fw-bold mb-0"></h5>
-                                        </div>
-                                    </div>
-
+                                <div class="weather-info">
+                                    <h2 id="temperature" class="temperature">
+                                    </h2>
+                                    <h4 id="condition" class="condition">
+                                    </h4>
+                                    <h5 id="cityName" class="city-name">
+                                    </h5>
                                 </div>
                             </div>
                         </div>
 
-                        <p class="text-secondary small mt-4 mb-0">
-                            <i class="fa-solid fa-cloud me-1"></i>
-                            Weather data powered by OpenWeatherMap
-                        </p>
+                        <!-- Additional Weather Details -->
+                        <div class="col-md-5">
+                            <div class="weather-details">
 
+                                <!-- Humidity -->
+                                <div class="detail-item">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <div>
+                                        <p>Humidity</p>
+                                        <h5 id="humidity"></h5>
+                                    </div>
+                                </div>
+
+                                <!-- Wind Speed -->
+                                <div class="detail-item">
+                                    <i class="fa-solid fa-wind"></i>
+                                    <div>
+                                        <p>Wind Speed</p>
+                                        <h5 id="wind"></h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Footer -->
+                <div class="footer-section text-center">
+                    <p>
+                        <i class="fa-solid fa-cloud me-2"></i>
+                        Weather data powered by OpenWeatherMap
+                    </p>
+                    <p class="copyright">
+                        © 2026 SkyPulse. All rights reserved.
+                    </p>
+                </div>
             </div>
         </div>
     </main>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 </body>
-</html>
 
+</html>
